@@ -1,4 +1,5 @@
 #ধাপ ১.১: ভেরিয়েবল এবং ডেটা টাইপ (Variables & Data Types)
+import utils.session
 user_name = "Sakil"
 age = 25
 height = 5.8
@@ -247,10 +248,22 @@ class UserAccount:
             print("Access Granted")
         else:
             print("Access Denied")
-user1 = UserAccount("Sakil","secret1224")
+user1 = UserAccount("Sakil","secret123")
 user1.check_password("secret123")
-user1.check_password("Sakil")
 
+#Pydantic দিয়ে API-এর মডেল তৈরি
+from pydantic import BaseModel # type: ignore
+
+# BaseModel কে ইনহেরিট করে আমাদের নিজস্ব মডেল তৈরি
+class UserData(BaseModel):
+    username: str  # এখানে টাইপ বলে দিতে হয়
+    age: int
+
+# অবজেক্ট তৈরি
+user1 = UserData(username="Sakil", age=25)
+print(user1)
+
+ 
 
 
 
